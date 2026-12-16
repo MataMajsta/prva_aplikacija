@@ -1,4 +1,13 @@
 // ignore_for_file: avoid_print, equal_elements_in_set
+
+List<String> naslovi(List<Zadatak> zadaci) {
+  List<String> pomocni = zadaci
+      .where((zadatak) => zadatak.zavrsen == false)
+      .map((zadatak) => zadatak.naslov)
+      .toList();
+  return pomocni;
+}
+
 void main() {
   final ime = 'Mate';
   int brojVjezbe = 1;
@@ -31,14 +40,6 @@ void main() {
   }
   print('Otvorenih: ${brojOtvorenih(zadaci)}');
   print(prikazNapomene(napomena));
-
-  List<String> naslovi(List<Zadatak> zadaci) {
-    List<String> pomocni = zadaci
-        .where((zadatak) => zadatak.zavrsen == false)
-        .map((zadatak) => zadatak.naslov)
-        .toList();
-    return pomocni;
-  }
 
   print(naslovi(zadaci));
 
