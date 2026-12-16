@@ -27,3 +27,5 @@ Metoda validate() provjerava korisnički unos, je li korisnik točno unio podatk
 Provjera razumijevanja 2:
 
 Nakon pozivanja metode Navigator.push se provjerava "mounted" zato što metoda Navigator.push traje određeno vrijeme. Za to vrijeme može doći do pogreške ako se pozovu neke metode, tj. ako se nije još izgradila aplikacija do kraja, te se provjerava mounted da se provjeri je li naredba završila izvođenje, te se tek onda nastavlja.
+
+Provjera mounted radi se zato što tokom čekanja na završetak asinkrone operacije Navigator.push trenutni widget može biti uklonjen iz stabla widgeta. Ako se to dogodi, njegov BuildContext više nije sigurno koristiti, a pozivanje setState() može izazvati grešku jer widget više nije aktivan.

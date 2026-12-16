@@ -24,9 +24,15 @@ class _FormaEkranState extends State<FormaEkran> {
     final tekst = vrijednost?.trim() ?? '';
     if (tekst.isEmpty) return 'Unesite naslov';
     if (tekst.length < 3) return 'Naslov mora imati najmanje 3 znaka';
-    if (tekst.length > 40) return 'Naslov mora imati naviše 40 znakova';
-    if (!tekst.startsWith(RegExp(r'[A-Z]'))) return 'Naslov mora počimati s velikim slovom';
-    if(widget.postojeci.any((element) => element.naslov == tekst)) return 'Već postoji zadatak sa takvin naslovom';
+    if (tekst.length > 40) return 'Naslov smije imati najviše 40 znakova';
+    if (!tekst.startsWith(RegExp(r'[A-Z]'))) {
+      return 'Naslov mora počinjati s velikim slovom';
+    }
+    if (widget.postojeci.any(
+      (element) => element.naslov.toUpperCase() == tekst.toUpperCase(),
+    )) {
+      return 'Već postoji zadatak s tim naslovom';
+    }
     return null;
   }
 
