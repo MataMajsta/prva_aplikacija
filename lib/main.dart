@@ -24,16 +24,17 @@ class ZadatciEkran extends StatefulWidget {
 }
 
 class _ZadatciEkranState extends State<ZadatciEkran> {
-  // Promijenite parametre da isprobate sva stanja:
   // neuspjeha: 1 -> prvi dohvat padne, ponovni pokušaj uspije
   // prazno: true -> poslužitelj vraća prazan popis
   final _repo = ZadatakRepozitorij(neuspjeha: 0, prazno: false);
   late Future<List<Zadatak>> _buduci = _repo.dohvati();
 
-  void _ponovi() {
+  Future<void> _ponovi() async {
     setState(() {
       _buduci = _repo.dohvati();
     });
+
+    await _buduci;
   }
 
   @override
@@ -54,8 +55,7 @@ class _ZadatciEkranState extends State<ZadatciEkran> {
                 children: [
                   const Icon(Icons.error_outline, size: 48, color: Colors.red),
                   const SizedBox(height: 8),
-                  /* Text('${snap.error}'), */
-                  Text("Došlo je do pogreške, molimo pokušajte ponovno."),
+                  const Text('Došlo je do pogreške, molimo pokušajte ponovno.'),
                   const SizedBox(height: 8),
                   FilledButton(
                     onPressed: _ponovi,
@@ -75,9 +75,7 @@ class _ZadatciEkranState extends State<ZadatciEkran> {
             children: [
               Expanded(
                 child: RefreshIndicator(
-                  onRefresh: () async {
-                    _ponovi();
-                  },
+                  onRefresh: _ponovi,
                   child: ListView.builder(
                     itemCount: zadaci.length,
                     itemBuilder: (context, i) {

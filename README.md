@@ -2,7 +2,8 @@
 
 Provjera razumijevanja 1:
 
-Polja modela su nepromjenjiva zbog korištenja ključne riječi "final". Rad ove ključne riječi je objašnjen u prethodnom zadatku/predavanju. Dopušta samo jedan upis podataka koji se ne mora unaprijed znati koja će biti u trenutku kodiranja. Ako u polju "opis" nedostaje vrijednost, pri ispisu se uzima defaultna vrijednost dobivena operatorom ??, u ovom slučaju "Nema".
+Polja modela su nepromjenjiva zbog toga što im se vrijednosti dodjeljuju prilikom kreiranja objekta i kasnije se ne mogu mijenjati (korištenje ključne riječi final). 
+U slučaju da u JSON-u nedostaje polje naslov, došlo bi do greške (TypeError) zbog pokušaja parsiranja vrijednosti null u string (null as String). To se može riješiti postavljanjem vrijednosti varijable na nullable te zadavanjem defaultne vrijednosti u slučaju greške.
 
 Provjera razumijevanja 2: 
 
