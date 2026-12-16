@@ -22,9 +22,6 @@ class SupabaseIzvor implements ZadatciIzvor {
     }
   }
 
-  // TODO 3: implementirajte četiri metode pomoću _db i _izvedi(...).
-  // Primjer za dohvati: _izvedi(() async { ... _db.from('zadatci').select() ... });
-
   @override
   Future<List<Zadatak>> dohvati() => _izvedi(() async {
     final redovi = await _db.from('zadatci').select().order('id');
@@ -44,20 +41,25 @@ class SupabaseIzvor implements ZadatciIzvor {
   });
 
   @override
-  Future<Zadatak> postaviZavrsen(int id, bool zavrsen) async {
-    final red = await _db
-    .from('zadatci')
-    .update({'zavrsen': zavrsen})
-    .eq('id', id);
+  Future<Zadatak> postaviZavrsen(int id, bool zavrsen) =>
+    _izvedi(() async {
+      final red = await _db
+        .from('zadatci')
+        .update({'zavrsen': zavrsen})
+        .eq('id', id)
+        .select()
+        .single();
+
     return Zadatak.fromJson(red);
-  }
+  });
 
   @override
-  Future<int> obrisi(int id) async {
-    final red = await _db
-    .from('zadatci')
-    .delete()
-    .eq('id', id);
-    return red.status;
-  }
+  Future<int> obrisi(int id) => _izvedi(() async {
+    await _db
+      .from('zadatci')
+      .delete()
+      .eq('id', id);
+
+    return 1;
+  });
 }
