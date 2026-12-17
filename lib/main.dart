@@ -17,7 +17,6 @@ import 'predmemorirani_izvor.dart';
 const _supabaseUrl = String.fromEnvironment('SUPABASE_URL');
 const _supabaseKljuc = String.fromEnvironment('SUPABASE_PUBLISHABLE_KEY');
 
-
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final ZadatciIzvor izvor;
@@ -29,8 +28,8 @@ Future<void> main() async {
       publishableKey: _supabaseKljuc,
     );
     izvor = PredmemoriraniIzvor(
-    SupabaseIzvor(Supabase.instance.client),
-    LokalniIzvor(Baza()),
+      SupabaseIzvor(Supabase.instance.client),
+      LokalniIzvor(Baza()),
     );
   }
   runApp(ZadatciApp(izvor: izvor));
@@ -161,7 +160,7 @@ class _ZadatciEkranState extends State<ZadatciEkran> {
               if (_vm.zadatci.isEmpty) {
                 return const Center(child: Text('Nema zadataka'));
               }
-              return ListView.builder(
+              final popis = ListView.builder(
                 itemCount: _vm.zadatci.length,
                 itemBuilder: (context, i) {
                   final z = _vm.zadatci[i];
@@ -185,6 +184,20 @@ class _ZadatciEkranState extends State<ZadatciEkran> {
                     ),
                   );
                 },
+              );
+              if (!_vm.izvanMreze) return popis;
+              return Column(
+                children: [
+                  Container(
+                    width: double.infinity,
+                    color: Theme.of(context).colorScheme.tertiaryContainer,
+                    padding: const EdgeInsets.all(12),
+                    child: const Text(
+                      'Izvan mreže: prikazana je zadnja spremljena kopija',
+                    ),
+                  ),
+                  Expanded(child: popis),
+                ],
               );
           }
         },
