@@ -25,7 +25,7 @@ class KvarIzvor extends MemorijskiIzvor {
 
   @override
   Future<void> postaviZavrsen(int id, bool zavrsen) =>
-    throw ZadatciException('Nema veze s poslužiteljem');
+      throw ZadatciException('Nema veze s poslužiteljem');
 }
 
 void main() {
@@ -89,18 +89,21 @@ void main() {
     expect(vm.zadatci.any((z) => z.id == 1), isFalse);
   });
 
-  test('promijeniZavrsen i obrisi ne mijenja popis kad izvor javi pogrešku', () async {
-    final vm = ZadatciViewModel(KvarIzvor());
-    await vm.ucitaj();
+  test(
+    'promijeniZavrsen i obrisi ne mijenja popis kad izvor javi pogrešku',
+    () async {
+      final vm = ZadatciViewModel(KvarIzvor());
+      await vm.ucitaj();
 
-    final prije = vm.zadatci.length;
-    final zavrsenoPrije = vm.zavrseno;
+      final prije = vm.zadatci.length;
+      final zavrsenoPrije = vm.zavrseno;
 
-    expect(await vm.promijeniZavrsen(1), isFalse);
-    expect(vm.ukupno, prije);
-    expect(vm.zavrseno, zavrsenoPrije);
-    expect(await vm.obrisi(1), isFalse);
-    expect(vm.zadatci.length, 4);
-    expect(vm.poruka, 'Nema veze s poslužiteljem');
-  });
+      expect(await vm.promijeniZavrsen(1), isFalse);
+      expect(vm.ukupno, prije);
+      expect(vm.zavrseno, zavrsenoPrije);
+      expect(await vm.obrisi(1), isFalse);
+      expect(vm.zadatci.length, 4);
+      expect(vm.poruka, 'Nema veze s poslužiteljem');
+    },
+  );
 }
