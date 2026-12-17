@@ -29,7 +29,7 @@ class SupabaseIzvor implements ZadatciIzvor {
   });
 
   @override
-  Future<Zadatak> dodaj(String naslov) => _izvedi(() async {
+  Future<Zadatak> dodaj(String naslov, {DateTime? rok}) => _izvedi(() async {
     final red = await _db
         .from('zadatci')
         .insert({'naslov': naslov})

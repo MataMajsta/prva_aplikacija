@@ -29,10 +29,11 @@ class PredmemoriraniIzvor implements ZadatciIzvor {
   }
 
   @override
-  Future<Zadatak> dodaj(String naslov) async {
+  Future<Zadatak> dodaj(String naslov, {DateTime? rok}) async {
     final novi = await _mreza.dodaj(naslov);
-    await _lokalno.spremi(novi);
-    return novi;
+    final zadatakRok = novi.kopiraj(rok: rok);
+    await _lokalno.spremi(zadatakRok);
+    return zadatakRok;
   }
 
   @override

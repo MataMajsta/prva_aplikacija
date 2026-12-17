@@ -83,12 +83,14 @@ class _ZadatciEkranState extends State<ZadatciEkran> {
   }
 
   Future<void> _dodaj() async {
-    final naslov = await Navigator.push<String>(
+    final pod = await Navigator.push<Map<String, dynamic>>(
       context,
       MaterialPageRoute(builder: (_) => const FormaEkran()),
     );
-    if (!mounted || naslov == null) return;
-    final uspjeh = await _vm.dodaj(naslov);
+    if (!mounted || pod == null) return;
+    final naslov = pod['naslov'] as String;
+    final rok = pod['rok'] as DateTime?;
+    final uspjeh = await _vm.dodaj(naslov, rok: rok);
     if (!mounted) return;
     _poruka(uspjeh ? 'Dodano: $naslov' : _vm.poruka);
   }
@@ -177,6 +179,11 @@ class _ZadatciEkranState extends State<ZadatciEkran> {
                             : null,
                       ),
                     ),
+                    subtitle: z.rok == null
+                        ? const Text('Bez roka')
+                        : Text(
+                            'Rok: ${z.rok!.day}.${z.rok!.month}.${z.rok!.year}.',
+                          ),
                     trailing: IconButton(
                       onPressed: () => _obrisi(z.id),
                       tooltip: 'Obriši',

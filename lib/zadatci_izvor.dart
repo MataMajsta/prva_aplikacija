@@ -12,7 +12,7 @@ class ZadatciException implements Exception {
 /// Iza njega može biti memorija, Supabase ili bilo što drugo.
 abstract class ZadatciIzvor {
   Future<List<Zadatak>> dohvati();
-  Future<Zadatak> dodaj(String naslov);
+  Future<Zadatak> dodaj(String naslov, {DateTime? rok});
   Future<void> postaviZavrsen(int id, bool zavrsen);
   Future<void> obrisi(int id);
 }

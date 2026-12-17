@@ -50,14 +50,14 @@ class ZadatciViewModel extends ChangeNotifier {
 
   /// Dodaje zadatak. Vraća false ako naslov nije valjan ili izvor javi pogrešku
   /// (u tom slučaju je razlog u [poruka]).
-  Future<bool> dodaj(String naslov) async {
+  Future<bool> dodaj(String naslov, {DateTime? rok}) async {
     final tekst = naslov.trim();
     if (tekst.length < 3) {
       _poruka = 'Naslov mora imati najmanje 3 znaka';
       return false;
     }
     return _izvedi(() async {
-      _zadatci.add(await _izvor.dodaj(tekst));
+      _zadatci.add(await _izvor.dodaj(tekst, rok: rok));
     });
   }
 

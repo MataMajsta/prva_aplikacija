@@ -16,7 +16,7 @@ class KvarIzvor extends MemorijskiIzvor {
   KvarIzvor() : super(odgoda: Duration.zero);
 
   @override
-  Future<Zadatak> dodaj(String naslov) =>
+  Future<Zadatak> dodaj(String naslov, {DateTime? rok}) =>
       throw ZadatciException('Nema veze s poslužiteljem');
 
   @override

@@ -39,9 +39,9 @@ class MemorijskiIzvor implements ZadatciIzvor {
   }
 
   @override
-  Future<Zadatak> dodaj(String naslov) async {
+  Future<Zadatak> dodaj(String naslov, {DateTime? rok}) async {
     await Future.delayed(odgoda);
-    final novi = Zadatak(id: _sljedeciId++, naslov: naslov);
+    final novi = Zadatak(id: _sljedeciId++, naslov: naslov, rok: rok);
     _redovi.add(novi);
     return novi;
   }

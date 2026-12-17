@@ -8,7 +8,7 @@ class LokalniIzvor implements ZadatciIzvor {
   final Baza _db;
   LokalniIzvor(this._db);
   Zadatak _uZadatak(ZadatakRed r) =>
-      Zadatak(id: r.id, naslov: r.naslov, zavrsen: r.zavrsen);
+      Zadatak(id: r.id, naslov: r.naslov, zavrsen: r.zavrsen, rok: r.rok);
   @override
   Future<List<Zadatak>> dohvati() async {
     final redovi = await (_db.select(
@@ -17,7 +17,6 @@ class LokalniIzvor implements ZadatciIzvor {
     return redovi.map(_uZadatak).toList();
   }
 
-  /// Isti upit kao dohvati, ali kao tok: šalje novi popis pri svakoj promjeni.
   Stream<List<Zadatak>> prati() {
     final upit = _db.select(_db.zadatci)
       ..orderBy([(t) => OrderingTerm(expression: t.id)]);
@@ -25,7 +24,7 @@ class LokalniIzvor implements ZadatciIzvor {
   }
 
   @override
-  Future<Zadatak> dodaj(String naslov) async {
+  Future<Zadatak> dodaj(String naslov, {DateTime? rok}) async {
     final red = await _db
         .into(_db.zadatci)
         .insertReturning(ZadatciCompanion.insert(naslov: naslov));
@@ -53,6 +52,7 @@ class LokalniIzvor implements ZadatciIzvor {
             id: Value(z.id),
             naslov: z.naslov,
             zavrsen: Value(z.zavrsen),
+            rok: Value(z.rok),
           ),
         );
   }
