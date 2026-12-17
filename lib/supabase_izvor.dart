@@ -28,22 +28,19 @@ class SupabaseIzvor implements ZadatciIzvor {
     return redovi.map(Zadatak.fromJson).toList();
   });
 
-  
-
   @override
   Future<Zadatak> dodaj(String naslov) => _izvedi(() async {
     final red = await _db
-    .from('zadatci')
-    .insert({'naslov': naslov})
-    .select()
-    .single();
+        .from('zadatci')
+        .insert({'naslov': naslov})
+        .select()
+        .single();
     return Zadatak.fromJson(red);
   });
 
   @override
-  Future<Zadatak> postaviZavrsen(int id, bool zavrsen) =>
-    _izvedi(() async {
-      final red = await _db
+  Future<Zadatak> postaviZavrsen(int id, bool zavrsen) => _izvedi(() async {
+    final red = await _db
         .from('zadatci')
         .update({'zavrsen': zavrsen})
         .eq('id', id)
@@ -55,10 +52,7 @@ class SupabaseIzvor implements ZadatciIzvor {
 
   @override
   Future<int> obrisi(int id) => _izvedi(() async {
-    await _db
-      .from('zadatci')
-      .delete()
-      .eq('id', id);
+    await _db.from('zadatci').delete().eq('id', id);
 
     return 1;
   });

@@ -30,10 +30,10 @@ Future<void> main() async {
   if (_supabaseUrl.isEmpty || _supabaseKljuc.isEmpty) {
     izvor = MemorijskiIzvor();
   } else {
-  await Supabase.initialize(
-    url: _supabaseUrl,
-    publishableKey: _supabaseKljuc,
-  );
+    await Supabase.initialize(
+      url: _supabaseUrl,
+      publishableKey: _supabaseKljuc,
+    );
     izvor = SupabaseIzvor(Supabase.instance.client);
   }
   runApp(ZadatciApp(izvor: izvor));
