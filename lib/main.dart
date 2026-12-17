@@ -9,20 +9,14 @@ import 'zadatci_izvor.dart';
 import 'zadatci_viewmodel.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'supabase_izvor.dart';
+import 'baza.dart';
+import 'lokalni_izvor.dart';
+import 'predmemorirani_izvor.dart';
 
 // Vrijednosti dolaze iz env.json: flutter run --dart-define-from-file=env.json
 const _supabaseUrl = String.fromEnvironment('SUPABASE_URL');
 const _supabaseKljuc = String.fromEnvironment('SUPABASE_PUBLISHABLE_KEY');
 
-/* Future<void> main() async {
-  WidgetsFlutterBinding.ensureInitialized();
-
-  // TODO 2: ako su _supabaseUrl i _supabaseKljuc zadani, pozovite
-  // Supabase.initialize(url: ..., publishableKey: ...) i koristite
-  // SupabaseIzvor(Supabase.instance.client). Inače ostaje MemorijskiIzvor.
-  final ZadatciIzvor izvor = MemorijskiIzvor();
-  runApp(ZadatciApp(izvor: izvor));
-} */
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -34,7 +28,10 @@ Future<void> main() async {
       url: _supabaseUrl,
       publishableKey: _supabaseKljuc,
     );
-    izvor = SupabaseIzvor(Supabase.instance.client);
+    izvor = PredmemoriraniIzvor(
+    SupabaseIzvor(Supabase.instance.client),
+    LokalniIzvor(Baza()),
+    );
   }
   runApp(ZadatciApp(izvor: izvor));
 }
